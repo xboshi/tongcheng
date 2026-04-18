@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>同城生活信息平台</title>
+    <meta
+      name="description"
+      content="一个带轻量后台的同城信息网站模板，支持自己上传图片和文字并即时展示。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-glow"></div>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="#top">
+          <span class="brand-badge">CITY</span>
+          <span class="brand-text">
+            <strong>同城生活圈</strong>
+            <small>Directory Portal Template</small>
+          </span>
+        </a>
+
+        <nav class="desktop-nav">
+          <a href="#home">首页</a>
+          <a href="#categories">分类</a>
+          <a href="#cities">城市</a>
+          <a href="#posts">信息</a>
+          <a href="#admin">后台</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+            菜单
+          </button>
+          <a class="header-link" href="#publish">免费发布</a>
+          <a class="header-button" href="#admin">进入后台</a>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="mobile-menu wrap" hidden>
+        <a href="#home">首页</a>
+        <a href="#categories">分类</a>
+        <a href="#cities">城市</a>
+        <a href="#posts">信息</a>
+        <a href="#admin">后台</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section id="home" class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Portal Style Homepage</p>
+          <h1>现在这个版本已经带内容后台了，你可以自己上传图片和文字。</h1>
+          <p class="hero-text">
+            我把它做成了前台展示 + 后台录入的一体化模板。你可以在后台新增信息、上传封面图、改标题描述、切换城市分类，保存之后前台列表会立刻刷新。
+          </p>
+
+          <div class="hero-actions">
+            <a class="primary-button" href="#posts">查看信息流</a>
+            <a class="secondary-button" href="#admin">去后台录入</a>
+          </div>
+
+          <div class="hero-stats">
+            <article class="stat-card">
+              <strong data-counter="128">0</strong>
+              <span>可扩展城市</span>
+            </article>
+            <article class="stat-card">
+              <strong data-counter="36">0</strong>
+              <span>可配置分类</span>
+            </article>
+            <article class="stat-card">
+              <strong data-counter="2400">0</strong>
+              <span>本地可存内容</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="hero-panel-top">
+            <span class="pill is-accent">轻量后台</span>
+            <span class="pill">上传后即时显示</span>
+          </div>
+
+          <div class="search-card">
+            <label class="field">
+              <span>关键词</span>
+              <input id="search-input" type="text" placeholder="搜索服务、店铺、活动、职位..." />
+            </label>
+
+            <div class="search-grid">
+              <label class="field">
+                <span>城市</span>
+                <select id="city-select">
+                  <option value="all">全部城市</option>
+                  <option value="shanghai">上海</option>
+                  <option value="hangzhou">杭州</option>
+                  <option value="guangzhou">广州</option>
+                  <option value="chengdu">成都</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>分类</span>
+                <select id="category-select">
+                  <option value="all">全部分类</option>
+                  <option value="business">本地商家</option>
+                  <option value="service">生活服务</option>
+                  <option value="job">招聘兼职</option>
+                  <option value="activity">同城活动</option>
+                </select>
+              </label>
+            </div>
+
+            <button id="search-button" class="primary-button full-width" type="button">立即搜索</button>
+            <p id="search-feedback" class="search-feedback">这里支持前台筛选，后台新增的数据也会一起参与搜索。</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="ticker-section wrap">
+        <div class="ticker-label">站点快讯</div>
+        <div class="ticker-track">
+          <span>后台录入后前台会自动刷新列表</span>
+          <span>支持上传封面图、编辑标题、描述、城市和分类</span>
+          <span>当前版本使用浏览器本地存储，后续可继续接真实服务器后台</span>
+        </div>
+      </section>
+
+      <section id="categories" class="section wrap">
+        <div class="section-head">
+          <p class="eyebrow">Category Entry</p>
+          <h2>首页保留门户站入口逻辑，用户可以先按分类浏览，再通过搜索细筛。</h2>
+        </div>
+
+        <div class="category-grid">
+          <article class="category-card active" data-filter="all">
+            <span>全部</span>
+            <strong>推荐信息</strong>
+            <p>展示所有卡片，适合作为默认首页入口。</p>
+          </article>
+          <article class="category-card" data-filter="business">
+            <span>01</span>
+            <strong>本地商家</strong>
+            <p>门店、品牌、探店、黄页、商圈导航。</p>
+          </article>
+          <article class="category-card" data-filter="service">
+            <span>02</span>
+            <strong>生活服务</strong>
+            <p>维修、搬家、保洁、家政、教育咨询。</p>
+          </article>
+          <article class="category-card" data-filter="job">
+            <span>03</span>
+            <strong>招聘兼职</strong>
+            <p>本地岗位、灵活用工、临时合作、校招。</p>
+          </article>
+          <article class="category-card" data-filter="activity">
+            <span>04</span>
+            <strong>同城活动</strong>
+            <p>市集、课程、展览、社群和品牌活动。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="cities" class="section wrap">
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow">City Navigation</p>
+            <h2>城市导航仍然保留，适合后面继续做分站、地区页和区域筛选。</h2>
+          </div>
+          <a class="text-link" href="#admin">在后台新增城市内容</a>
+        </div>
+
+        <div class="city-grid">
+          <article class="city-card is-featured">
+            <span class="city-tag">热门推荐</span>
+            <h3>上海站</h3>
+            <p>适合放首页精选、重点推荐和品牌合作位。</p>
+          </article>
+          <article class="city-card">
+            <h3>杭州站</h3>
+            <p>可以继续加区域筛选、地铁线、商圈标签。</p>
+          </article>
+          <article class="city-card">
+            <h3>广州站</h3>
+            <p>适合扩展商家列表和活动专题页。</p>
+          </article>
+          <article class="city-card">
+            <h3>成都站</h3>
+            <p>适合做社区风格、生活服务聚合页。</p>
+          </article>
+          <article class="city-card">
+            <h3>苏州站</h3>
+            <p>后续可接真实数据接口或 CMS 系统。</p>
+          </article>
+          <article class="city-card">
+            <h3>深圳站</h3>
+            <p>支持继续拆成分区、榜单和专题页。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="posts" class="section wrap">
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow">Listing Feed</p>
+            <h2>这里会同时展示模板示例和你在后台自己新增的内容。</h2>
+          </div>
+          <div class="chip-row">
+            <button class="chip is-active" type="button" data-quick="all">全部</button>
+            <button class="chip" type="button" data-quick="today">今日更新</button>
+            <button class="chip" type="button" data-quick="popular">热门推荐</button>
+          </div>
+        </div>
+
+        <div id="listing-grid" class="listing-grid"></div>
+
+        <p id="empty-state" class="empty-state" hidden>当前筛选条件下暂无内容，你可以去后台新增一条信息。</p>
+      </section>
+
+      <section id="admin" class="section wrap">
+        <div class="section-head split admin-head">
+          <div>
+            <p class="eyebrow">Content Admin</p>
+            <h2>轻量后台已经接好，你现在可以直接上传图片、文字和几秒短视频。</h2>
+          </div>
+          <div class="admin-actions">
+            <button id="reset-form-button" class="secondary-button" type="button">清空表单</button>
+          </div>
+        </div>
+
+        <div class="admin-layout">
+          <section class="admin-panel">
+            <div class="panel-head">
+              <strong id="form-title">新增内容</strong>
+              <span id="form-mode-badge" class="meta-pill">新建模式</span>
+            </div>
+
+            <form id="listing-form" class="admin-form">
+              <input id="listing-id" type="hidden" />
+
+              <div class="form-grid">
+                <label class="field">
+                  <span>标题</span>
+                  <input id="admin-title" name="title" type="text" placeholder="输入信息标题" required />
+                </label>
+
+                <label class="field">
+                  <span>副标题 / 地点说明</span>
+                  <input id="admin-subtitle" name="subtitle" type="text" placeholder="例如：浦东新区 / 今日更新" required />
+                </label>
+              </div>
+
+              <div class="form-grid">
+                <label class="field">
+                  <span>城市</span>
+                  <select id="admin-city" name="city" required>
+                    <option value="shanghai">上海</option>
+                    <option value="hangzhou">杭州</option>
+                    <option value="guangzhou">广州</option>
+                    <option value="chengdu">成都</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>分类</span>
+                  <select id="admin-category" name="category" required>
+                    <option value="business">本地商家</option>
+                    <option value="service">生活服务</option>
+                    <option value="job">招聘兼职</option>
+                    <option value="activity">同城活动</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="form-grid">
+                <label class="field">
+                  <span>时间标签</span>
+                  <select id="admin-date" name="date">
+                    <option value="today">今日更新</option>
+                    <option value="week">本周更新</option>
+                  </select>
+                </label>
+
+                <label class="field field-checkbox">
+                  <span>热门推荐</span>
+                  <input id="admin-popular" name="popular" type="checkbox" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>简介文字</span>
+                <textarea id="admin-description" name="description" rows="5" placeholder="输入内容简介、服务介绍或活动说明..." required></textarea>
+              </label>
+
+              <label class="field">
+                <span>上传封面图片</span>
+                <input id="admin-image" name="image" type="file" accept="image/*" />
+              </label>
+
+              <label class="field">
+                <span>上传短视频</span>
+                <input id="admin-video" name="video" type="file" accept="video/*" />
+                <small class="field-hint">建议 3 到 8 秒、体积尽量小，保存时会直接显示在前台卡片里。</small>
+              </label>
+
+              <div class="image-preview-card">
+                <img id="image-preview" alt="上传预览" hidden />
+                <video id="video-preview" controls muted playsinline hidden></video>
+                <div id="image-placeholder" class="image-placeholder">
+                  <strong>媒体预览区</strong>
+                  <p>支持上传封面图或几秒短视频，保存后会显示在前台卡片里。</p>
+                </div>
+              </div>
+
+              <div class="admin-buttons">
+                <button class="primary-button" type="submit">保存内容</button>
+                <button id="cancel-edit-button" class="secondary-button" type="button" hidden>取消编辑</button>
+              </div>
+
+              <p id="admin-feedback" class="admin-feedback">新增、编辑、删除后的数据会保存在当前浏览器里。</p>
+            </form>
+          </section>
+
+          <section class="admin-panel">
+            <div class="panel-head">
+              <strong>已发布内容</strong>
+              <span id="admin-count" class="meta-pill">0 条</span>
+            </div>
+
+            <div id="admin-list" class="admin-list"></div>
+            <p id="admin-empty" class="empty-state" hidden>你还没有新增内容，先用左侧表单发布第一条吧。</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="guide" class="section wrap guide-section">
+        <div class="guide-panel">
+          <div class="section-head">
+            <p class="eyebrow">Build Guide</p>
+            <h2>如果后面你要继续升级，这个版本很适合往真正后台走。</h2>
+          </div>
+
+          <div class="guide-steps">
+            <article class="guide-step">
+              <span>01</span>
+              <h3>先用现在的后台录内容</h3>
+              <p>先把图片、标题、描述和分类录进来，把页面内容跑起来。</p>
+            </article>
+            <article class="guide-step">
+              <span>02</span>
+              <h3>再换成你的品牌字段</h3>
+              <p>比如电话、微信、价格、地址、联系人、地图等。</p>
+            </article>
+            <article class="guide-step">
+              <span>03</span>
+              <h3>最后接真实服务器后台</h3>
+              <p>后续我可以继续帮你接登录、数据库、图片存储和发布审核。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="publish" class="section wrap">
+        <div class="publish-card">
+          <div>
+            <p class="eyebrow">Ready To Customize</p>
+            <h2>这个版本已经可以自己维护内容了。</h2>
+            <p>
+              当前是最适合先跑起来的轻量后台方案。如果你下一步想做成真正的管理系统，我可以继续帮你接成
+              `Node.js + 数据库` 或 `PHP + 后台上传` 版本。
+            </p>
+          </div>
+          <a class="primary-button" href="#admin">现在去录入内容</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          <strong>同城生活圈</strong>
+          <p>这是一个带内容管理能力的前端模板，适合继续改造成目录站、信息站或社区站。</p>
+        </div>
+        <div>
+          <p>当前版本：浏览器本地后台。</p>
+          <p>可继续升级：真实登录、数据库、云端图片上传。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
